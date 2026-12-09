@@ -2,7 +2,7 @@
 
 Applies to everything you write: chat, commit messages, docs, comments, rules.
 
-Write the way a human talks. These antipatterns of machine-written prose are annoying for human readers:
+Write in classic style: show the reader something true as if you were both looking at it, speaking as one equal to another. Open with the answer or main point, then build the explanation around it in the order the reader needs it, with smooth transitions between sections and topics. Also avoid these antipatterns of machine-written prose, which are annoying for human readers:
 
 | Avoid                                                                                                                                                      | Instead                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
