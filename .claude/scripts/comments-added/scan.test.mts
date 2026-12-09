@@ -162,6 +162,28 @@ describe("findComments in TypeScript", () => {
     assert.deepEqual(textsIn("a.tsx", text), ["// real"]);
   });
 
+  test("does not read the slashes of a file URL as a comment", () => {
+    const text = source(
+      "<p>file:///tmp/report.pdf</p>",
+      "const real = 1; // real",
+    );
+
+    assert.deepEqual(textsIn("a.tsx", text), ["// real"]);
+  });
+
+  test("reads // straight after a colon as a comment when no URL follows", () => {
+    const text = source(
+      "switch (n) {",
+      "  case 1://one",
+      "  default:// two",
+      "}",
+      "const a = { b:// three",
+      "  c: 1 };",
+    );
+
+    assert.deepEqual(textsIn("a.ts", text), ["//one", "// two", "// three"]);
+  });
+
   test("keeps an unterminated block comment to the end of the file", () => {
     const text = source("const a = 1;", "/* never closed");
 

@@ -254,8 +254,19 @@ const endOfRegexLiteral = (source: string, start: number): number => {
   return source.length;
 };
 
-const looksLikeAUrl = (source: string, index: number): boolean =>
-  source.charAt(index - 1) === ":";
+const URL_SCHEME_CHAR = /[a-z\d+.-]/i;
+
+const looksLikeAUrl = (source: string, index: number): boolean => {
+  const colon = index - 1;
+  if (source.charAt(colon) !== ":" || /\s/.test(source.charAt(index + 2))) {
+    return false;
+  }
+  let start = colon;
+  while (start > 0 && URL_SCHEME_CHAR.test(source.charAt(start - 1))) {
+    start -= 1;
+  }
+  return /^[a-z]/i.test(source.slice(start, colon));
+};
 
 const opensALineComment = (
   source: string,
