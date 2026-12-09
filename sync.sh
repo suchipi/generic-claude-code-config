@@ -13,4 +13,6 @@ git pull
 cd "$TARGET_DIR"
 mkdir -p .claude/rules
 cp -R $SCRIPT_DIR/.claude/rules/* .claude/rules
+mkdir -p .claude/agents
+cp -R $SCRIPT_DIR/.claude/agents/* .claude/agents
 cp $SCRIPT_DIR/.claude/settings.json .claude/settings.json
