@@ -1,6 +1,6 @@
 # generic-claude-code-config
 
-A reusable starting point for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) configuration, extracted from [suchipi/quickjs](https://github.com/suchipi/quickjs). Drop the `.claude/` directory into a repo to get a curated set of behavioral rules and a narrow permissions allowlist.
+A reusable starting point for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) configuration, extracted from [suchipi/quickjs](https://github.com/suchipi/quickjs). Drop the `.claude/` directory into a repo to get a curated set of behavioral rules, skills for Cypress end-to-end tests, and a narrow permissions allowlist.
 
 ## Usage
 
@@ -36,11 +36,24 @@ Behavioral rules loaded into every session. Each rule is a Markdown file with op
 | [comment-clarity.md](.claude/rules/comment-clarity.md)                                         | Write code comments which contain enough context for future readers to understand them.                                  |
 | [minimize-reader-load.md](.claude/rules/minimize-reader-load.md)                               | Keep code easy to follow by limiting both the layers a reader traces and the state they hold.                            |
 | [dont-over-dry-tests.md](.claude/rules/dont-over-dry-tests.md)                                 | Write each test's steps out in full instead of hiding them in shared helpers or constants.                               |
+| [tests-for-new-features.md](.claude/rules/tests-for-new-features.md)                           | Every feature lands with tests, preferring a Cypress test when the project has a Cypress suite.                          |
 | [before-committing.md](.claude/rules/before-committing.md)                                     | Check code comments against comments-why-only.md before committing.                                                      |
 | [no-self-modification.md](.claude/rules/no-self-modification.md)                               | No editing `CLAUDE.md`, `.claude/rules/`, or `.claude/settings*.json` without explicit user approval.                    |
 | [claude-rules-conventions.md](.claude/rules/claude-rules-conventions.md)                       | The format convention for rule files themselves.                                                                         |
 | [keep-rules-terse.md](.claude/rules/keep-rules-terse.md)                                       | Rule files stay short: their tokens cost every session, and a wordy rule dilutes the others.                             |
 | [write-like-a-human.md](.claude/rules/write-like-a-human.md)                                   | A growing table of AI-prose tells to avoid, with what to write instead.                                                  |
+
+### [.claude/skills/](.claude/skills/)
+
+Skills Claude loads when a task calls for them. These cover Cypress end-to-end tests that drive the real app the way a user would: they find elements by visible text and labels, create data only through the UI, and stub nothing.
+
+| Skill                                                                          | Purpose                                                                                                         |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| [cypress-author](.claude/skills/cypress-author/SKILL.md)                       | Write, update, and fix Cypress specs, with the rules for test code, logging in, and running a spec.             |
+| [cypress-explain](.claude/skills/cypress-explain/SKILL.md)                     | Explain or review a Cypress test, or answer a question about Cypress, without changing code.                    |
+| [cypress-docs](.claude/skills/cypress-docs/SKILL.md)                           | Look up Cypress facts in the official docs, preferring their LLM-friendly Markdown pages.                       |
+| [cypress-tap](.claude/skills/cypress-tap/SKILL.md)                             | Drive a running `cypress open` session with `cypress tap` to run specs and read results and the app under test. |
+| [fix-failing-cypress-specs](.claude/skills/fix-failing-cypress-specs/SKILL.md) | Run a Cypress suite, fix the specs that fail, and report a verdict for each.                                    |
 
 ## Philosophy
 

@@ -15,4 +15,6 @@ mkdir -p .claude/rules
 cp -R $SCRIPT_DIR/.claude/rules/* .claude/rules
 mkdir -p .claude/agents
 cp -R $SCRIPT_DIR/.claude/agents/* .claude/agents
+mkdir -p .claude/skills
+cp -R $SCRIPT_DIR/.claude/skills/* .claude/skills
 cp $SCRIPT_DIR/.claude/settings.json .claude/settings.json
