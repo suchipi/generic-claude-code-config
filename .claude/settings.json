@@ -41,7 +41,8 @@
       "Bash(tee .tmp/:*)",
       "Bash(grep:*)",
       "Bash(rg:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(node .claude/scripts/comments-added/index.mts:*)"
     ],
     "deny": ["WebFetch(domain:tcrf.net)", "WebFetch(domain:www.tcrf.net)"],
     "additionalDirectories": ["/tmp", "/private/tmp"]
