@@ -4,33 +4,45 @@ Someone reading a test should be able to see what it does from inside its own `i
 
 So repeat yourself in tests. Write the setup, the actions, and the assertions out in full in each test, even when the test above it says nearly the same thing. A test is read far more often than it is edited, and each hop out of the test body costs the reader more than the duplication does.
 
-The smell to watch for is a helper or constant named after a run of test steps — `createDocument`, `startPacketFrom`, `expectedRow` — that exists only so two tests can share it.
+The smell to watch for is a helper or constant named after a run of test steps, such as `createDocument`, `sendForSignature` or `expectedRow`, that exists only so two tests can share it.
 
 ## Don't do this
 
 ```ts
-const createDocument = ['open the builder', 'upload a PDF', 'name it {{docName}}'];
+function createDocument(name: string) {
+  builder.open();
+  builder.uploadPdf("contract.pdf");
+  builder.setName(name);
+}
 
-it('opens the builder', () => {
-  run(createDocument, { docName });
+it("opens the builder", () => {
+  createDocument("Lease");
+  expect(builder.title()).toBe("Lease");
 });
 
-it('adds an assignee', () => {
-  run(createDocument, { docName });
-  run(['open the Assignees tab', 'add "Ada Lovelace"']);
+it("adds an assignee", () => {
+  createDocument("Lease");
+  builder.addAssignee("Ada Lovelace");
+  expect(builder.assignees()).toEqual(["Ada Lovelace"]);
 });
 ```
 
 ## Do this
 
 ```ts
-it('opens the builder', () => {
-  run(['open the builder', 'upload a PDF', 'name it {{docName}}'], { docName });
+it("opens the builder", () => {
+  builder.open();
+  builder.uploadPdf("contract.pdf");
+  builder.setName("Lease");
+  expect(builder.title()).toBe("Lease");
 });
 
-it('adds an assignee', () => {
-  run(['open the builder', 'upload a PDF', 'name it {{docName}}'], { docName });
-  run(['open the Assignees tab', 'add "Ada Lovelace"']);
+it("adds an assignee", () => {
+  builder.open();
+  builder.uploadPdf("contract.pdf");
+  builder.setName("Lease");
+  builder.addAssignee("Ada Lovelace");
+  expect(builder.assignees()).toEqual(["Ada Lovelace"]);
 });
 ```
 
@@ -40,4 +52,4 @@ it('adds an assignee', () => {
 - Factories and fixtures that build test **data**, where the name says all the reader needs: `makeUser({ role: 'owner' })`.
 - Helpers that wrap a mechanism the test isn't about, such as logging in or seeding the database.
 
-The line is whether the name tells the reader everything the hidden code does. `logIn('sudo')` does. `startPacketFrom(templateName)`, standing for fifteen steps the test is actually checking, does not.
+The line is whether the name tells the reader everything the hidden code does. `logIn('admin')` does. `sendForSignature(templateName)`, standing for fifteen steps the test is actually checking, does not.

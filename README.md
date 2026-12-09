@@ -55,6 +55,16 @@ Skills Claude loads when a task calls for them. These cover Cypress end-to-end t
 | [cypress-tap](.claude/skills/cypress-tap/SKILL.md)                             | Drive a running `cypress open` session with `cypress tap` to run specs and read results and the app under test. |
 | [fix-failing-cypress-specs](.claude/skills/fix-failing-cypress-specs/SKILL.md) | Run a Cypress suite, fix the specs that fail, and report a verdict for each.                                    |
 
+### [.claude/scripts/comments-added/](.claude/scripts/comments-added/)
+
+Lists every comment the working tree adds or changes, as `path:line` with the comment's text, so the [comment-auditor](.claude/agents/comment-auditor.md) agent can judge them against [comments-why-only.md](.claude/rules/comments-why-only.md). Run it from the repo root, optionally naming a revision to compare against (`HEAD` by default):
+
+```sh
+node .claude/scripts/comments-added/index.mts [<revision>]
+```
+
+It has no dependencies, but needs Node 22.18 or newer, which runs TypeScript files directly. Run its tests with `node --test .claude/scripts/comments-added/scan.test.mts`.
+
 ## Philosophy
 
 The rules bias toward **caution over speed**: fewer unnecessary changes, fewer rewrites from overcomplication, and clarifying questions before mistakes. The permissions allowlist follows the same principle - Claude can explore freely but has to ask before mutating anything.

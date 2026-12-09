@@ -42,7 +42,7 @@ These also survive the test:
 
 ## Lint and type suppressions are comments
 
-`eslint-disable`, `@ts-ignore`, `@ts-expect-error` and the rest get the same test. Look up what the rule actually catches. If it catches real bugs or protects correctness, the suppression goes and you fix what made it necessary. If the rule is style-only or wrong in this spot, it stays. This repo baselines lint errors in `lint.seatbelt.tsv` rather than suppressing them inline, so ask what made this one need its own suppression.
+`eslint-disable`, `@ts-ignore`, `@ts-expect-error` and the rest get the same test. Look up what the rule actually catches. If it catches real bugs or protects correctness, the suppression goes and you fix what made it necessary. If the rule is style-only or wrong in this spot, it stays. If the project keeps a baseline file of existing lint errors rather than suppressing them inline, ask what made this one need its own suppression.
 
 ## A constraint belongs in a check, not a comment
 
@@ -52,7 +52,7 @@ Some comments exist to enforce something: "don't remove this await", "keep these
 
 Rereading your own comments is the weakest check available, because you still remember why each one felt necessary, so each one still looks earned. Hand the judging to the `comment-auditor` agent instead. It is read-only, it never saw your reasoning, and it judges what is in the file.
 
-First run `pnpm comments:added` in your worktree. It lists every comment your working tree adds or changes, each as `path:line` with the comment itself, and it compares against `HEAD` unless you name another revision. When it reports none, there is nothing to audit and you are done.
+First run `node .claude/scripts/comments-added/index.mts` from the root of your worktree. It lists every comment your working tree adds or changes, each as `path:line` with the comment itself, and it compares against `HEAD` unless you name another revision. When it reports none, there is nothing to audit and you are done.
 
 Otherwise spawn the auditor and paste that list into its prompt, so it spends its time judging the comments rather than hunting for them. Add the background it needs to judge them, and nothing wider. Then:
 

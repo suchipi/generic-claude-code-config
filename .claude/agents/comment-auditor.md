@@ -19,7 +19,7 @@ You exist because the agent that wrote these comments can't judge them. It still
 
 The caller hands you a list of comments, each as `path:line` followed by the comment itself. That list is the diff: those comments are the ones it added or changed, and they are the only ones you judge. Read the code around each one before you judge it.
 
-If the caller hands you no list, build one: run `pnpm comments:added [<revision>]` in the worktree they name. It prints every comment the working tree adds or changes against that revision, and compares against `HEAD` when you give it none. Never widen past the list.
+If the caller hands you no list, build one: run `node .claude/scripts/comments-added/index.mts [<revision>]` from the root of the worktree they name. It prints every comment the working tree adds or changes against that revision, and compares against `HEAD` when you give it none. Never widen past the list.
 
 ## What to apply
 
