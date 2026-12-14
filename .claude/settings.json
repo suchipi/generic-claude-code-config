@@ -47,5 +47,19 @@
     "deny": ["WebFetch(domain:tcrf.net)", "WebFetch(domain:www.tcrf.net)"],
     "additionalDirectories": ["/tmp", "/private/tmp"]
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/comments-why-only.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "outputStyle": "Concise"
 }

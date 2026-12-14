@@ -42,10 +42,18 @@ Behavioral rules loaded into every session. Each rule is a Markdown file with op
 | [claude-rules-conventions.md](.claude/rules/claude-rules-conventions.md)                       | The format convention for rule files themselves.                                                                         |
 | [keep-rules-terse.md](.claude/rules/keep-rules-terse.md)                                       | Rule files stay short: their tokens cost every session, and a wordy rule dilutes the others.                             |
 | [write-like-a-human.md](.claude/rules/write-like-a-human.md)                                   | A growing table of AI-prose tells to avoid, with what to write instead.                                                  |
+| [apply-writing-skills.md](.claude/rules/apply-writing-skills.md) | Apply the deslop and writing-rules skills to everything Claude writes, including chat replies. |
+| [direct-instructions-take-priority.md](.claude/rules/direct-instructions-take-priority.md) | An instruction the user types directly wins over any rule, skill, or memory. |
+| [no-feedback-memories-without-permission.md](.claude/rules/no-feedback-memories-without-permission.md) | Ask before writing a feedback memory, and say what it would contain. |
+| [markdown-no-hard-wrap.md](.claude/rules/markdown-no-hard-wrap.md) | Write each Markdown paragraph and list item as a single line. |
+| [dont-over-dry.md](.claude/rules/dont-over-dry.md) | Repeat a short expression inline instead of extracting a helper for it. |
+| [ai-authored-pr-disclosure.md](.claude/rules/ai-authored-pr-disclosure.md) | Start the description of an AI-authored PR with a disclosure blockquote. |
+| [no-claude-code-pr-footer.md](.claude/rules/no-claude-code-pr-footer.md) | Leave the "Generated with Claude Code" line out of PR descriptions. |
+| [use-dedicated-file-tools.md](.claude/rules/use-dedicated-file-tools.md) | Use Read, Edit, and Write instead of `cat`, `sed`, and heredocs, so the user sees diffs. |
 
 ### [.claude/skills/](.claude/skills/)
 
-Skills Claude loads when a task calls for them. These cover Cypress end-to-end tests that drive the real app the way a user would: they find elements by visible text and labels, create data only through the UI, and stub nothing.
+Skills Claude loads when a task calls for them. Most cover Cypress end-to-end tests that drive the real app the way a user would: they find elements by visible text and labels, create data only through the UI, and stub nothing. The other two hold the catalogs of AI writing patterns that [apply-writing-skills.md](.claude/rules/apply-writing-skills.md) points at.
 
 | Skill                                                                          | Purpose                                                                                                         |
 | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
@@ -54,6 +62,12 @@ Skills Claude loads when a task calls for them. These cover Cypress end-to-end t
 | [cypress-docs](.claude/skills/cypress-docs/SKILL.md)                           | Look up Cypress facts in the official docs, preferring their LLM-friendly Markdown pages.                       |
 | [cypress-tap](.claude/skills/cypress-tap/SKILL.md)                             | Drive a running `cypress open` session with `cypress tap` to run specs and read results and the app under test. |
 | [fix-failing-cypress-specs](.claude/skills/fix-failing-cypress-specs/SKILL.md) | Run a Cypress suite, fix the specs that fail, and report a verdict for each.                                    |
+| [deslop](.claude/skills/deslop/SKILL.md) | Remove AI writing patterns from prose, with reference catalogs of phrases, structures, and tropes. MIT licensed, see its [LICENSE](.claude/skills/deslop/LICENSE). |
+| [writing-rules](.claude/skills/writing-rules/SKILL.md) | Behaviours and tropes to avoid when generating prose. CC BY 4.0, from [tropes.fyi](https://tropes.fyi). |
+
+### [.claude/hooks/](.claude/hooks/)
+
+A `PreToolUse` hook, registered in [settings.json](.claude/settings.json), that notices when a tool call is about to add a code comment and reminds Claude to check it against [comments-why-only.md](.claude/rules/comments-why-only.md). It never blocks a tool call. It needs `python3` and nothing else. [comments-why-only.md](.claude/hooks/comments-why-only.md) explains how it works and how to tune it.
 
 ### [.claude/scripts/comments-added/](.claude/scripts/comments-added/)
 
